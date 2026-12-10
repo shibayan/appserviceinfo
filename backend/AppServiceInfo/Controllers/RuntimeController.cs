@@ -80,7 +80,7 @@ public class RuntimeController : ControllerBase
 
         var path = Path.Combine(windir, "Microsoft.NET", "Framework64", "v4.0.30319", "clr.dll");
 
-        return File.Exists(path) ? System.Diagnostics.FileVersionInfo.GetVersionInfo(path).FileVersion : null;
+        return System.IO.File.Exists(path) ? System.Diagnostics.FileVersionInfo.GetVersionInfo(path).FileVersion : null;
     }
 
     private static string GetDotnet45Version(int releaseKey)
