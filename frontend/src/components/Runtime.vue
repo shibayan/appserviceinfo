@@ -40,7 +40,7 @@ const runtime = ref<Runtime>(await response.json())
         <span class="runtime-label">.NET Framework build</span>
         <div class="runtime-tags">
           <span class="tag tag-link">{{ runtime.dotnetBuild }}</span>
-          <a href="https://learn.microsoft.com/dotnet/framework/migration-guide/versions-and-dependencies" target="_blank" rel="noopener" class="text-xs ml-2">Release history</a>
+          <a href="https://learn.microsoft.com/dotnet/framework/release-notes/release-notes" target="_blank" rel="noopener" class="text-xs ml-2">Release history</a>
         </div>
       </div>
       <div class="runtime-row">
