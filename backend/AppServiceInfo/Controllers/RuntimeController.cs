@@ -21,6 +21,7 @@ public class RuntimeController : ControllerBase
         var data = new RuntimeInfo
         {
             Dotnet = GetDotnetVersions(),
+            DotnetBuild = GetDotnetBuild(),
             DotnetCore = GetDotnetCoreVersions(),
             DotnetCore64 = GetDotnetCore64Versions(),
             DotnetCoreSdk = GetDotnetCoreSdkVersions(),
@@ -66,6 +67,20 @@ public class RuntimeController : ControllerBase
         }
 
         return new VersionInfoList(list);
+    }
+
+    private static string? GetDotnetBuild()
+    {
+        var windir = Environment.GetEnvironmentVariable("windir");
+
+        if (windir is null)
+        {
+            return null;
+        }
+
+        var path = Path.Combine(windir, "Microsoft.NET", "Framework64", "v4.0.30319", "clr.dll");
+
+        return File.Exists(path) ? System.Diagnostics.FileVersionInfo.GetVersionInfo(path).FileVersion : null;
     }
 
     private static string GetDotnet45Version(int releaseKey)

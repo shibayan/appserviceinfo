@@ -36,6 +36,13 @@ const runtime = ref<Runtime>(await response.json())
           <span v-for="item in runtime.dotnet.allVersions" :key="item.version" class="tag tag-link">{{ item.version }}</span>
         </div>
       </div>
+      <div v-if="runtime.dotnetBuild" class="runtime-row">
+        <span class="runtime-label">.NET Framework build</span>
+        <div class="runtime-tags">
+          <span class="tag tag-link">{{ runtime.dotnetBuild }}</span>
+          <a href="https://learn.microsoft.com/dotnet/framework/migration-guide/versions-and-dependencies" target="_blank" rel="noopener" class="text-xs ml-2">Release history</a>
+        </div>
+      </div>
       <div class="runtime-row">
         <span class="runtime-label">.NET (x86)</span>
         <div class="runtime-tags">
