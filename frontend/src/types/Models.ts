@@ -22,6 +22,7 @@ export interface Platform {
 
 export interface Runtime {
   dotnet: VersionInfoList
+  dotnetBuild?: string | null
   dotnetCore: VersionInfoList
   dotnetCore64: VersionInfoList
   dotnetCoreSdk: VersionInfoList

@@ -141,6 +141,12 @@ if (snapshotUpdatedAt) {
           </td>
         </tr>
         <tr>
+          <th class="sticky-col">.NET Framework build</th>
+          <td v-for="(runtime, i) in filteredRuntimeList" :key="filteredRegions[i] + '-dotnetbuild'">
+            <span v-if="runtime.dotnetBuild" class="tag tag-sm tag-link">{{ runtime.dotnetBuild }}</span>
+          </td>
+        </tr>
+        <tr>
           <th class="sticky-col">.NET (x86)</th>
           <td v-for="(runtime, i) in filteredRuntimeList" :key="filteredRegions[i] + '-dotnetcore'">
             <span v-for="item in runtime.dotnetCore.latestVersions" :key="item.version" class="tag tag-sm tag-link">{{

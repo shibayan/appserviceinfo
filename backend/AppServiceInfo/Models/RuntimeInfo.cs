@@ -4,6 +4,9 @@ public class RuntimeInfo
 {
     public required VersionInfoList Dotnet { get; init; }
 
+    // File version of clr.dll (e.g. 4.8.9300.0); identifies the installed .NET Framework cumulative update.
+    public string? DotnetBuild { get; init; }
+
     public required VersionInfoList DotnetCore { get; init; }
 
     public required VersionInfoList DotnetCore64 { get; init; }
